@@ -5,7 +5,7 @@ import numpy as np
 
 
 class Source:
-    def sample(self, rng: np.random.Generator):
+    def sample(self, rng: np.random.Generator) -> Any:
         raise NotImplementedError("Subclasses must implement the sample method.")
 
 
