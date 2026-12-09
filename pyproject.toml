@@ -13,9 +13,3 @@ authors = [
     { name = "Andreas Stillits", email = "andreas.stillits@nbi.ku.dk" },
 ]
 
-dependencies = [
-    "numpy>=2,<3"
-]
-
-[tool.setuptools.packages.find]
-where = ["src"]
