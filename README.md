@@ -21,13 +21,41 @@ Since they appear extremely often in research the package also supply the follow
 - `Poisson` taking in a mean (wraps `rng.poisson`)
 - `Uniform` taking in low and high interval boundaries (wraps `rng.uniform`)
 
-Any numpy standard NumPy distribution can be passed by wrapping it in model, e.g. for an exponentially distributed variable $X \sim \text{Exp}(\tau=10)$:
+Any other standard NumPy distribution can be passed by wrapping it in model, e.g. for an exponentially distributed variable $X \sim \text{Exp}(\tau=10)$:
 ```python
 X = Model(lambda rng: rng.exponential(10))
 ```
 
+Users can create custom classes by inheriting from `Source` and implementing a suitable `sample` method.
+
 ## Minimal Example
+
+Suppose we want to estimate the density $\rho$ of an object from its mass $m$ and volume $V$. We weigh the object and model the measurement using a normal distribution 
+with mean $150$ g and uncertainty $2$ g. We also have repeated independent measurements of the volume $V = [19, 21, 20, 18, 22, 20]$ [cm³]. We can then propagate the uncertainty to a distribution of densities by:
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+from propapy import Empirical, Normal, propagate
+
+
+def density(mass: float, volume: float) -> float:
+    """Compute the density as the ratio of mass and volume"""
+    return mass / volume
+
+# declare input distributions in the same order as density() takes them as arguments
+inputs = [
+    Normal(150, 2), 
+    Empirical([19, 21, 20, 18, 22, 20]),
+]
+
+rng = np.random.default_rng(42) # initialize a random number generator
+densities = propagate(rng, density, inputs, n_samples=1_000) # propagate uncertainty through the function
+
+# plot output distribution of densities
+plt.hist(densities, bins=10, edgecolor="k", color="darkblue")
+plt.xlabel("density [g/cm³]")
+plt.ylabel("frequency []")
+plt.show()
+
 ```
-
-
-
