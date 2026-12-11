@@ -45,8 +45,8 @@ def density(mass: float, volume: float) -> float:
 
 # declare input distributions in the same order as density() takes them as arguments
 inputs = [
-    Normal(150, 2), 
-    Empirical([19, 21, 20, 18, 22, 20]),
+    Normal(150, 2),                      # the statistical model for `m`
+    Empirical([19, 21, 20, 18, 22, 20]), # the statistical model for `V`
 ]
 
 rng = np.random.default_rng(42) # initialize a random number generator
